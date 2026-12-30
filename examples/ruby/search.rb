@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/yahoofinance/search")
-uri.query = URI.encode_www_form('query' => 'https://finance.yahoo.com/news/')
+uri.query = URI.encode_www_form('query' => 'https://finance.yahoo.com/topic/stock-market-news/')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Yahoo Finance Scraper API by Piloterr – scrape Yahoo Finance data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=yahoofinance-scraper"><img src="images/banner.png" alt="Yahoo Finance Scraper API by Piloterr – scrape Yahoo Finance data as JSON" width="100%"></a>
 </p>
 
 # Yahoo Finance Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=yahoofinance-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Yahoo Finance Scraper API** lets you extract public data from Yahoo Finance as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Yahoo Finance Article API** — Read one Yahoo Finance story: headline, byline, timestamps, and paragraphs.
-- **Yahoo Finance Search API** — List Yahoo Finance stories from the front page or a keyword.
+- **Yahoo Finance Article API** — Get the headline, byline, dates, section, image and text of a Yahoo Finance story from its URL, for market news monitoring.
+- **Yahoo Finance Search API** — List story titles and links from the Yahoo Finance news page or a section URL, or filter the news page by keyword.
 
 Use it for media monitoring, news aggregation, sentiment analysis, market intelligence or grounding LLM answers with fresh articles.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Yahoo Finance Article API](#yahoo-finance-article-api) | `/v2/yahoofinance/article` | 100 | Read one Yahoo Finance story |
-| [Yahoo Finance Search API](#yahoo-finance-search-api) | `/v2/yahoofinance/search` | 100 | List Yahoo Finance stories from the front page or a keyword. |
+| [Yahoo Finance Article API](#yahoo-finance-article-api) | `/v2/yahoofinance/article` | 100 | Get the headline, byline, dates, section, image and text of a Yahoo Finance story from its URL, for market news monitoring. |
+| [Yahoo Finance Search API](#yahoo-finance-search-api) | `/v2/yahoofinance/search` | 100 | List story titles and links from the Yahoo Finance news page or a section URL, or filter the news page by keyword. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for media monitoring, news aggregation, sentiment analysis, market intell
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=yahoofinance-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Yahoo Finance Article API
 
-Read one Yahoo Finance story: headline, byline, timestamps, and paragraphs.
+Get the headline, byline, dates, section, image and text of a Yahoo Finance story from its URL, for market news monitoring.
 
 `GET | POST https://api.piloterr.com/v2/yahoofinance/article` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Yahoo Finance story: headline, byline, timestamps, and paragraphs.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Yahoo Finance article URL. |
+| `query` | string | ✅ | Full URL of a story on finance.yahoo.com, such as a url returned by Yahoo Finance Search. A path starting with a slash is also accepted. |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/yahoofinance/article",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://finance.yahoo.com/technology/article/cyberattacks-and-outages-here-are-all-of-the-major-national-disruptions-in-november-181143019.html",
+        "query": "https://finance.yahoo.com/markets/stocks/articles/2005-indiana-rv-maker-went-100328744.html",
     },
     timeout=120,
 )
@@ -90,10 +90,11 @@ type YahooFinanceArticle = {
   paragraphs?: string[];
   description?: string;
   published_at?: string;
+  updated_at?: string;
 };
 
 const params = new URLSearchParams({
-  "query": "https://finance.yahoo.com/technology/article/cyberattacks-and-outages-here-are-all-of-the-major-national-disruptions-in-november-181143019.html",
+  "query": "https://finance.yahoo.com/markets/stocks/articles/2005-indiana-rv-maker-went-100328744.html",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/yahoofinance/article?${params}`, {
@@ -114,7 +115,7 @@ POST https://api.piloterr.com/v2/yahoofinance/article
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://finance.yahoo.com/technology/article/cyberattacks-and-outages-here-are-all-of-the-major-national-disruptions-in-november-181143019.html"}
+{"query": "https://finance.yahoo.com/markets/stocks/articles/2005-indiana-rv-maker-went-100328744.html"}
 ```
 </details>
 
@@ -144,18 +145,19 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `url` | string |  |
-| `title` | string |  |
-| `authors` | string[] |  |
-| `section` | string |  |
-| `image_url` | string |  |
-| `paragraphs` | string[] |  |
-| `description` | string |  |
-| `published_at` | string |  |
+| `url` | string | URL of the story. |
+| `title` | string | Headline of the story. |
+| `authors` | string[] | Names in the byline of the story. |
+| `section` | string | Section of Yahoo Finance the story belongs to. |
+| `image_url` | string | URL of the lead image. |
+| `paragraphs` | string[] | Body text in reading order, one string per paragraph. |
+| `description` | string | Short summary published with the story. |
+| `published_at` | string | Publication date and time, ISO 8601. |
+| `updated_at` | string | Date and time of the last update, ISO 8601, when available. |
 
 ## Yahoo Finance Search API
 
-List Yahoo Finance stories from the front page or a keyword.
+List story titles and links from the Yahoo Finance news page or a section URL, or filter the news page by keyword.
 
 `GET | POST https://api.piloterr.com/v2/yahoofinance/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -163,8 +165,8 @@ List Yahoo Finance stories from the front page or a keyword.
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | Keyword, a Yahoo Finance URL, or empty for the front page. |
-| `page` | number | — | Page number. Starts at 1. |
+| `query` | string | — | A keyword that filters the news page titles, or a finance.yahoo.com page URL. Leave empty for the news page. |
+| `page` | number | — | Page number, starting at 1. Each page holds 20 cards. |
 
 ### Python example
 
@@ -177,7 +179,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/yahoofinance/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://finance.yahoo.com/news/",
+        "query": "https://finance.yahoo.com/topic/stock-market-news/",
     },
     timeout=120,
 )
@@ -206,7 +208,7 @@ type YahooFinanceSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://finance.yahoo.com/news/",
+  "query": "https://finance.yahoo.com/topic/stock-market-news/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/yahoofinance/search?${params}`, {
@@ -227,7 +229,7 @@ POST https://api.piloterr.com/v2/yahoofinance/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://finance.yahoo.com/news/"}
+{"query": "https://finance.yahoo.com/topic/stock-market-news/"}
 ```
 </details>
 
@@ -258,11 +260,11 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Story cards, each with title, url and, when the card has one, image_url. |
 | `results[].url` | string |  |
 | `results[].title` | string |  |
 | `results[].image_url` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (cards returned), total_results, total_pages and next, which is null here. |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -296,7 +298,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Yahoo Finance plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Yahoo Finance plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=yahoofinance-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -312,7 +314,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/yahoofinance/article` **100**, `/v2/yahoofinance/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/yahoofinance/article` **100**, `/v2/yahoofinance/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=yahoofinance-scraper) for plans.
 
 ### What data does the Yahoo Finance API return?
 
@@ -355,20 +357,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=yahoofinance-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=yahoofinance-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=yahoofinance-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=yahoofinance-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Yahoo Finance is a trademark of its respective owner. This repository is not affiliated with or endorsed by Yahoo Finance. Examples are released under the MIT license.</sub>

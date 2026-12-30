@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php article.php
 
 $params = http_build_query([
-    'query' => 'https://finance.yahoo.com/technology/article/cyberattacks-and-outages-here-are-all-of-the-major-national-disruptions-in-november-181143019.html',
+    'query' => 'https://finance.yahoo.com/markets/stocks/articles/2005-indiana-rv-maker-went-100328744.html',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/yahoofinance/article?' . $params);

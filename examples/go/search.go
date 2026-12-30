@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://finance.yahoo.com/news/")
+	params.Set("query", "https://finance.yahoo.com/topic/stock-market-news/")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/yahoofinance/search?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))
